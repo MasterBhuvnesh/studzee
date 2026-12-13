@@ -3,6 +3,33 @@
 Running record of work done on this repository. Newest entry first.
 One entry per unit of work, with the branch, what changed, and why.
 
+## 13-12-2026
+
+### Supabase keepalive, level art backup, repository cleanup
+
+Branch `chore/storage-keepalive`. The free Supabase project paused for
+inactivity, which took its host out of DNS and with it every level and badge
+image the app shows. The owner resumed it, and all 16 art URLs answered 200
+again.
+
+`src/jobs/storage-keepalive.ts` now runs a one key `ListObjectsV2` against the
+images bucket daily at 03:00 UTC in production, started next to the other jobs
+in `src/index.ts`. It goes through the storage API with the existing S3
+credentials, so it queries the project's Postgres and needs no new variable.
+
+The 16 PNGs behind `LEVEL_ART` in `src/models/gamification.ts` were downloaded
+to `BACKEND/assets/levels`, with `assets/README.md` saying where they go back.
+`assets` is in `.dockerignore`, so the image does not grow by 19 MB.
+
+Also: `BACKEND/.gitignore` ignores `.env*.local`, which covers
+`.env.prod.local`, and the root `docs` and `scripts` folders are removed. They
+held the admin panel plan and spec and a one off celebration generator, none of
+it referenced anywhere.
+
+The MOBILE production channel also got an OTA update today to pick up edited
+EAS environment variables, update group
+`d2f0f769-576c-4070-865c-1bf548e84c33`.
+
 ## 13-09-2026
 
 ### Version on health probes and AWS redeploy to 4.5.6

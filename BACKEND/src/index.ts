@@ -20,6 +20,7 @@ import { startAiNotifyJob } from '@/jobs/ai-notify'
 import { startAiScheduleJob } from '@/jobs/ai-schedule'
 import { scheduleJobs } from '@/jobs/cache-refresh'
 import { startHeartbeatJob } from '@/jobs/heartbeat'
+import { startStorageKeepaliveJob } from '@/jobs/storage-keepalive'
 import { startTokenCleanupJob } from '@/jobs/token-cleanup'
 import { errorHandler, notFoundHandler } from '@/middleware/errorHandler'
 import { helmetConfig } from '@/middleware/helmet'
@@ -109,6 +110,7 @@ const main = async () => {
       logger.info(`Server running at http://localhost:${config.PORT}`)
       startHeartbeatJob()
       startTokenCleanupJob()
+      startStorageKeepaliveJob()
       scheduleJobs()
       startAiNotifyJob()
       startAiScheduleJob()
