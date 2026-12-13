@@ -21,6 +21,7 @@ Date is the date the status last changed.
 | Rename `code.sh` to `release.sh` and correct its module list                     | BHUVNESH  | DONE   | 14-08-2026 |
 | Install GNU Make and repair every target in `BACKEND/Makefile`                   | BHUVNESH  | DONE   | 14-08-2026 |
 | Update the rest of `.github` for the v2 tree, website and notification workflows | BHUVNESH  | DONE   | 14-08-2026 |
+| Remove the root `docs` and `scripts` folders, ignore `.env*.local` in BACKEND      | BHUVNESH  | DONE   | 13-12-2026 |
 
 ## BACKEND
 
@@ -81,6 +82,7 @@ Date is the date the status last changed.
 | In app support agent (small model)                                                               | BHUVNESH  | PLANNED     | 25-08-2026 |
 | Newsletter agent with approval gate                                                              | BHUVNESH  | PLANNED     | 25-08-2026 |
 | AI agent with subscription or bring your own key                                                 | BHUVNESH  | PLANNED     | 25-08-2026 |
+| Daily Supabase Storage keepalive job, and a committed copy of the level and badge art in `BACKEND/assets/levels` | BHUVNESH  | DONE   | 13-12-2026 |
 
 ## DOCUMENTATION
 
